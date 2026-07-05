@@ -1,0 +1,29 @@
+name: Build docker image
+ on:
+   push:
+     branches: [ "main" ]
+  pull_request:
+     branches: [ "main" ]
+
+permissions:
+  contents: read 
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 
+      - uses: erlef/setup-beam@v1 
+        with:
+          otp-version: '29'
+          rebar3-version: '3.27'
+      - run: rebar3 compile 
+      - run: rebar3 do eunit 
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: test 
+    steps:
+      - uses: actions/checkout@v4 
+      - name: Build docker image 
+        run: docker build -t key_value_store:ci .
