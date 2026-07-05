@@ -37,7 +37,7 @@ init([]) ->
                     restart => permanent,
                     shutdown => 5000,
                     type => worker,
-                    modules => [key_value_data_store_srv]}],
+                    modules => [key_value_data_store_table_srv]}],
     {ok, {SupFlags, ChildSpecs}}.
 
 %% internal functions
