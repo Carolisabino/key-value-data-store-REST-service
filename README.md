@@ -25,12 +25,16 @@ The service listens on port **8080**.
 ```bash
 # Set a value
 curl -X PUT localhost:8080/key/foo -d 'bar'
+# {"key":"foo","value":"bar"}
 
 # Get a value
 curl localhost:8080/key/foo
+# {"key":"foo","value":"bar"}
+
 
 # Delete a value
 curl -X DELETE localhost:8080/key/foo
+# {"key":"foo","status":"Key-value deleted"}
 ```
 
 ## Running with Docker (recommended)
@@ -40,13 +44,6 @@ No local Erlang or rebar3 installation is required.
 ```bash
 docker build -t key_value_data_store .
 docker run -p 8080:8080 key_value_data_store
-```
-
-To run it in the background instead:
-```bash
-docker run -d -p 8080:8080 --name kvstore key_value_data_store
-docker logs -f kvstore   # follow logs
-docker stop kvstore      # stop
 ```
 
 ## Running locally
