@@ -31,7 +31,6 @@ curl -X PUT localhost:8080/key/foo -d 'bar'
 curl localhost:8080/key/foo
 # {"key":"foo","value":"bar"}
 
-
 # Delete a value
 curl -X DELETE localhost:8080/key/foo
 # {"key":"foo","status":"Key-value deleted"}
