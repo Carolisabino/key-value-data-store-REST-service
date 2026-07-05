@@ -1,0 +1,16 @@
+{application, key_value_data_store, [
+    {description, "In memory Key-value pair data storage REST service"},
+    {vsn, "0.1.0"},
+    {registered, []},
+    {mod, {key_value_data_store_app, []}},
+    {applications, [
+        kernel,
+        stdlib,
+        cowboy, 
+        jsx
+    ]},
+    {env, []},
+    {modules, []},
+    {licenses, ["Apache-2.0"]},
+    {links, []}
+ ]}.

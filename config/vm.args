@@ -1,0 +1,6 @@
+-sname key_value_data_store
+
+-setcookie key_value_data_store_cookie
+
++K true
++A30
